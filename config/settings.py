@@ -9,11 +9,6 @@ class Settings(BaseSettings):
 
     LOG_LEVEL: str = "INFO"
     LOG_LEVEL_OVERRIDE: str | None = None
-    LOG_ENABLE_DEBUG: bool = True
-    LOG_ENABLE_INFO: bool = True
-    LOG_ENABLE_WARNING: bool = True
-    LOG_ENABLE_ERROR: bool = True
-    LOG_ENABLE_CRITICAL: bool = True
 
     SFTP_HOST: str = ""
     SFTP_PORT: int = 22
@@ -43,8 +38,6 @@ class Settings(BaseSettings):
         if self.ENVIRONMENT.lower() == "production":
             effective = self.LOG_LEVEL_OVERRIDE or "WARNING"
             object.__setattr__(self, "LOG_LEVEL", effective)
-            object.__setattr__(self, "LOG_ENABLE_DEBUG", False)
-            object.__setattr__(self, "LOG_ENABLE_INFO", False)
 
     @property
     def KEYCLOAK_ISSUER(self) -> str:
